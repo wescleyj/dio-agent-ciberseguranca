@@ -1,142 +1,128 @@
-# 🤖 DIO Agent
+# 🛡️ DIO Agent — Especialização em Cibersegurança e AppSec
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
-
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
-
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+> Adaptação do [DIO Agent](https://github.com/digitalinnovationone/dio-agent) para atuar como **mentor investigativo e defensivo de Cibersegurança e AppSec**, conduzindo estudantes na análise estruturada de vulnerabilidades, classificação de risco e mitigação em ambientes de laboratório.
 
 ---
 
-## ✨ Três palavras para começar
+## 🎯 Especialização adicionada e por quê
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+O DIO Agent original é um mentor geral de tecnologia e estudos na DIO. Em cibersegurança, porém, respostas diretas e comandos prontos costumam atrapalhar o aprendizado: duas aplicações com a mesma falha podem ter riscos completamente diferentes dependendo da exposição, dos dados envolvidos e dos controles existentes.
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
-
----
-
-## 🚀 Comece em 3 passos
-
-### 1️⃣ Instale um harness
-
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
-
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
-
-### 2️⃣ Baixe o DIO Agent e abra no harness
-
-Baixe este repositório do jeito mais simples para você:
-
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
-
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
-
-### 3️⃣ Converse
-
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
+Por isso, este projeto especializa o agente para:
+- **investigar o contexto antes de propor ações** (ambiente, exposição, dados, stack e controles), uma pergunta por vez;
+- **guiar a análise de risco** etapa por etapa (**Impacto**, **Probabilidade** e **Severidade**) usando uma matriz padronizada;
+- **conectar falhas a fundamentos defensivos** (tríade CIA, OWASP Top 10, MITRE ATT&CK, menor privilégio e defesa em profundidade);
+- **atuar de forma estritamente ética e defensiva**, focado em código próprio, laboratórios isolados e mitigação.
 
 ---
 
-## 🧩 As skills do agente
+## 📁 Arquivos criados e alterados
 
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+### Criados
+- `skills/vulnerability-analysis/SKILL.md` — definição da skill (frontmatter YAML + roteiro investigativo e defensivo).
+- `skills/vulnerability-analysis/README.md` — guia humano com propósito, gatilho, fluxo e prompts de teste.
+- `skills/vulnerability-analysis/report-template.md` — template obrigatório de relatório de análise de risco + checklist DevSecOps pré-deploy.
+- `agent/knowledge/security-basics.md` — base de conhecimento com vulnerabilidade vs. ameaça vs. risco, tríade CIA, matriz de risco e referências defensivas.
+- `examples/sql-injection-lab/app_vulneravel.py` — exemplo educacional inseguro (SQLite em memória com concatenação de string).
+- `examples/sql-injection-lab/app_corrigido.py` — versão corrigida com consultas parametrizadas (`?`) e hash de senha (`pbkdf2_hmac`).
+- `examples/sql-injection-lab/analise_exemplo.md` — análise comparativa completa usando o template + transcrição de coleta de contexto em servidor Ubuntu de laboratório.
 
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
-
----
-
-## 📝 Modelos de prompt
-
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
-
-**🗺️ Plano de estudos**
-
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
-```
-
-**🔓 Destravar desafio**
-
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
-```
-
-**💡 Explicar conceito**
-
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
-
-**🧭 Caminho AI Builder**
-
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
+### Alterados
+- `agent/persona.md` — acréscimo da postura de mentor de Cibersegurança e AppSec (preservando a persona base).
+- `AGENTS.md` — registro da nova base de conhecimento (`agent/knowledge/security-basics.md`) e da skill `vulnerability-analysis` na tabela de skills.
+- `README.md` — documentação desta especialização, estrutura e instruções de execução.
 
 ---
 
-## 🔄 Mantenha o DIO Agent atualizado
+## ⭐ Melhoria escolhida: Relatório Padronizado + Checklist DevSecOps
 
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
+Além da skill básica de análise, este projeto implementa uma **padronização obrigatória de saída** em [`skills/vulnerability-analysis/report-template.md`](skills/vulnerability-analysis/report-template.md), exigida pelo passo 5 de [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md).
+
+Com isso, toda análise encerrada pelo agente gera o mesmo formato comparável contendo:
+1. Contexto do Ambiente
+2. Vetor, OWASP Top 10 e MITRE ATT&CK
+3. Impacto na Tríade CIA
+4. Matriz de Risco (Impacto, Probabilidade e Severidade)
+5. Ações de Mitigação Priorizadas (P1, P2 e P3)
+6. **Checklist DevSecOps de Verificação Pré-Deploy**
+
+Um exemplo completo preenchido está em [`examples/sql-injection-lab/analise_exemplo.md`](examples/sql-injection-lab/analise_exemplo.md).
+
+---
+
+## 🚀 Como rodar o agente no harness (Hermes e compatíveis)
+
+O agente funciona em qualquer harness que leia `AGENTS.md` (como **Hermes**, Google Antigravity, Claude Code, Codex ou OpenCode).
+
+1. **Clone ou baixe este repositório:**
+   ```bash
+   git clone https://github.com/wescleyj/dio-agent-ciberseguranca.git
+   ```
+2. **Abra o terminal diretamente na pasta raiz do projeto** (a pasta que contém o `AGENTS.md`):
+   ```bash
+   cd dio-agent-ciberseguranca
+   ```
+   > **Importante:** iniciar o harness fora da pasta raiz impede a leitura automática do `AGENTS.md`, da base `agent/knowledge/` e da pasta `skills/`.
+3. **Inicie o harness (ex.: Hermes):**
+   ```bash
+   hermes
+   ```
+   *(Documentação oficial do Hermes: https://hermes-agent.nousresearch.com/docs)*
+4. **Teste a skill com um prompt natural**, por exemplo:
+   ```text
+   Estou analisando um script Python de login em laboratório (examples/sql-injection-lab/app_vulneravel.py) com SQLite. Pode me ajudar a avaliar o risco e planejar a correção?
+   ```
+
+---
+
+## 🧪 Laboratório de teste (`examples/sql-injection-lab/`)
+
+Para validar localmente os dois exemplos (usam apenas biblioteca padrão do Python e banco SQLite em memória):
+
+```bash
+python3 examples/sql-injection-lab/app_vulneravel.py
+python3 examples/sql-injection-lab/app_corrigido.py
+```
 
 ---
 
 ## 🗂️ Estrutura do repositório
 
-```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
+```text
+dio-agent-ciberseguranca/
+├── README.md
+├── AGENTS.md
+├── CLAUDE.md
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   ├── persona.md
+│   └── knowledge/
+│       ├── dio-platform.md
+│       ├── learning-experiences.md
+│       └── security-basics.md
+├── skills/
+│   ├── README.md
+│   ├── ai-builder-path/
+│   ├── explain-concept/
+│   ├── portfolio-review/
+│   ├── study-plan/
+│   ├── unblock-challenge/
+│   ├── web-search/
+│   └── vulnerability-analysis/
+│       ├── SKILL.md
+│       ├── README.md
+│       └── report-template.md
+├── examples/
+│   └── sql-injection-lab/
+│       ├── app_vulneravel.py
+│       ├── app_corrigido.py
+│       └── analise_exemplo.md
 └── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+    ├── glossary.md
+    └── youcom-mcp.md
 ```
 
 ---
 
-## 🤝 Contribua
+## ⚖️ Aviso ético
 
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
-
----
-
-## 💬 Sobre este projeto
-
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
-
-Bons estudos, e vem com a gente. 🚀
+Todo o conteúdo, skill e exemplos deste repositório destinam-se exclusivamente ao **aprendizado defensivo** em códigos próprios ou ambientes de laboratório isolados e autorizados.
