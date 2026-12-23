@@ -19,4 +19,5 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install bandit pip-audit
-      - run: bandit -r . -ll -x '*/tests.py,*/test_*.py,*/migrations/*'
+      # app_vulneravel.py is the intentionally vulnerable half of the SQL injection lab.
+      - run: bandit -r . -ll -x '*/tests.py,*/test_*.py,*/migrations/*,*/app_vulneravel.py'
