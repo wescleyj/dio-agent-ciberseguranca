@@ -126,3 +126,5 @@ dio-agent-ciberseguranca/
 ## ⚖️ Aviso ético
 
 Todo o conteúdo, skill e exemplos deste repositório destinam-se exclusivamente ao **aprendizado defensivo** em códigos próprios ou ambientes de laboratório isolados e autorizados.
+
+> **Educational use only.** Run these labs only in isolated environments that you own or are authorized to test.
